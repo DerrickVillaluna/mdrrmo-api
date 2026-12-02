@@ -271,15 +271,6 @@ header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
 header('Access-Control-Max-Age: 86400');
 
-function respond(int $status, array $data): never
-{
-   http_response_code($status);
-   echo json_encode(
-       $data,
-       JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-   );
-   exit;
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
    http_response_code(204);
