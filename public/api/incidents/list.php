@@ -218,4 +218,4 @@ try {
        $e->getMessage()
    );
 
-   mdrrmoIncidentListResponse(500
+   mdrrmoIncidentListResponse(500)
