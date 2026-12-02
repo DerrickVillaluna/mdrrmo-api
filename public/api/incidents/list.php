@@ -14,6 +14,7 @@ declare(strict_types=1);
 * ?limit=100
 */
 
+
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, OPTIONS');
@@ -65,7 +66,7 @@ try {
     * Assumes the deployed structure places src/ at /var/www/src/.
     * Confirm this path against your Dockerfile.
     */
-   $databaseFile = dirname(_DIR_, 3)
+   $databaseFile = dirname(__DIR__, 3)
        . '/src/db_connection.php';
 
    if (
@@ -218,4 +219,9 @@ try {
        $e->getMessage()
    );
 
-   mdrrmoIncidentListResponse(500)
+   mdrrmoIncidentListResponse(500, [
+       'success' => false,
+       'message' => 'Unable to retrieve incident reports. Check the Render server logs.'
+   ]);
+}
+
